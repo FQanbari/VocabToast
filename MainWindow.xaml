@@ -1,0 +1,36 @@
+﻿<Window x:Class="VocabToast.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="VocabToast" Width="400" Height="260" WindowStartupLocation="CenterScreen">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="VocabToast Controller" FontFamily="Segoe UI" FontWeight="SemiBold" FontSize="16"/>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,12,0,12">
+            <TextBlock VerticalAlignment="Center" Text="Popup every:" Margin="0,0,8,0"/>
+            <TextBox x:Name="IntervalMinutes" Width="40" Text="10"/>
+            <TextBlock VerticalAlignment="Center" Text="min" Margin="6,0,16,0"/>
+
+            <TextBlock VerticalAlignment="Center" Text="Show duration:" Margin="0,0,8,0"/>
+            <TextBox x:Name="DurationSeconds" Width="40" Text="8"/>
+            <TextBlock VerticalAlignment="Center" Text="sec" Margin="6,0,16,0"/>
+
+            <Button x:Name="ApplyBtn" Content="Apply" Padding="10,4" Click="ApplyBtn_Click"/>
+            <Button x:Name="ShowNowBtn" Content="Show now" Padding="10,4" Margin="8,0,0,0" Click="ShowNowBtn_Click"/>
+        </StackPanel>
+
+        <Border Grid.Row="2" Padding="12" BorderBrush="#FFE6E6E6" BorderThickness="1" CornerRadius="8">
+            <StackPanel>
+                <TextBlock Text="Hints" FontWeight="SemiBold"/>
+                <TextBlock Margin="0,6,0,0" TextWrapping="Wrap">
+          Use <Bold>Alt+R</Bold> to mark as read, <Bold>Alt+S</Bold> to snooze. Excel file: <Italic>vocab.xlsx</Italic> next to the .exe. State file stored in LocalAppData.
+                </TextBlock>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
